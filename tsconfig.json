@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "preserve",
+    "strict": true,
+    "types": ["node"],
+    "declaration": true,
+    "noEmitOnError": true,
+    "outDir": "dist"
+  },
+  "include": ["index.ts", "example.ts", "test/*.ts", "test/*.mts", "scripts/*.mts"]
+}

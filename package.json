@@ -1,32 +1,44 @@
 {
   "name": "koa-response-time",
-  "description": "X-Repsonse-Time middleware for koa",
-  "repository": "koajs/response-time",
   "version": "2.1.0",
-  "scripts": {
-    "lint": "eslint . --fix",
-    "test": "mocha --exit"
-  },
+  "description": "X-Repsonse-Time middleware for koa",
   "keywords": [
+    "duration",
     "koa",
     "middleware",
-    "response",
-    "duration"
+    "response"
   ],
+  "license": "MIT",
+  "repository": "koajs/response-time",
   "files": [
-    "index.js"
+    "index.js",
+    "index.d.ts"
   ],
-  "devDependencies": {
-    "eslint": "^6.0.0",
-    "eslint-config-koa": "^2.0.2",
-    "eslint-config-standard": "^14.0.0",
-    "eslint-plugin-import": "^2.14.0",
-    "eslint-plugin-node": "^11.0.0",
-    "eslint-plugin-promise": "^4.0.1",
-    "eslint-plugin-standard": "^4.0.0",
-    "koa": "^2.6.2",
-    "mocha": "^7.0.1",
-    "supertest": "^4.0.1"
+  "main": "index.js",
+  "types": "index.d.ts",
+  "scripts": {
+    "build": "tsc && node scripts/format-build.mts",
+    "format": "oxfmt --write",
+    "format:check": "oxfmt --check",
+    "lint": "oxlint --deny-warnings",
+    "lint:fix": "oxlint --fix",
+    "prepack": "npm run build",
+    "pretest": "npm run build",
+    "test": "node --test dist/test/index.js",
+    "test:package": "node --test test/package.mts"
   },
-  "license": "MIT"
+  "dependencies": {
+    "@types/koa": "^2.15.4"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "@types/supertest": "^7.2.1",
+    "koa": "^2.6.2",
+    "koa-response-time-previous": "npm:koa-response-time@2.1.0",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
+    "oxlint-plugin-legibility": "0.0.5",
+    "supertest": "^7.3.2",
+    "typescript": "7.0.2"
+  }
 }

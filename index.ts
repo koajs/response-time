@@ -2,7 +2,14 @@
  * Expose `responseTime()`.
  */
 
-module.exports = responseTime;
+import type { Middleware } from 'koa';
+
+interface Options {
+  hrtime?: boolean;
+  header?: string;
+}
+
+export = responseTime;
 
 const defaultProps = { hrtime: false };
 
@@ -20,15 +27,15 @@ const defaultProps = { hrtime: false };
  * @return {Middleware} Koa Middleware
  * @api public
  */
-function responseTime(options = defaultProps) {
+function responseTime(options: Options = defaultProps): Middleware {
   const hrtime = options && options.hrtime;
   const header = (options && options.header) || 'X-Response-Time';
   return function responseTime(ctx, next) {
-    const start = ctx[Symbol.for('request-received.startAt')]
+    const start: [number, number] = ctx[Symbol.for('request-received.startAt')]
       ? ctx[Symbol.for('request-received.startAt')]
       : process.hrtime();
-    return next().then(() => {
-      let delta = process.hrtime(start);
+    const response = next().then(() => {
+      let delta: [number, number] | number = process.hrtime(start);
       // Format to high resolution time with nano time
       delta = delta[0] * 1000 + delta[1] / 1000000;
       if (!hrtime) {
@@ -37,5 +44,6 @@ function responseTime(options = defaultProps) {
       }
       ctx.set(header, delta + 'ms');
     });
+    return response;
   };
 }
