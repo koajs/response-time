@@ -13,7 +13,7 @@ const { describe, it } = test;
 const versions = { current: responseTime, '2.1.0': previous };
 
 it('emits index.js with the expected SHA-256 digest', () => {
-  const expectedDigest = '5f9857ecc0712005ba4b24dfabb420b33d834ebc969be48290113e71798d478b';
+  const expectedDigest = 'a2a03cb91973684787234393e3cb8e7a9791c8957da3b9ad79723cdc6e296e9e';
   const compiled = fs.readFileSync(require.resolve('../index'));
   const digest = crypto.hash('sha256', compiled);
   assert.equal(digest, expectedDigest);
@@ -49,14 +49,14 @@ it('uses a custom header name', async () => {
     .expect(404);
 });
 
-it('uses the request-received start time when present', async (t) => {
+it('ignores a request-received start time stored on the context', async (t) => {
   const app = new Koa();
-  const start = process.hrtime();
+  const injected: [number, number] = [0, 0];
   const clock = t.mock.method(process, 'hrtime');
-  app.context[Symbol.for('request-received.startAt')] = start;
+  app.context[Symbol.for('request-received.startAt')] = injected;
   app.use(responseTime());
 
   await request(app.callback()).get('/').expect(404);
-  const usedStart = clock.mock.calls.some((call) => call.arguments[0] === start);
-  assert.ok(usedStart);
+  const usedInjected = clock.mock.calls.some((call) => call.arguments[0] === injected);
+  assert.ok(!usedInjected, 'response time must not read the private request-received symbol');
 });
