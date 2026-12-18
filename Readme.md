@@ -2,7 +2,12 @@
 
 [![Node.js CI](https://github.com/koajs/response-time/actions/workflows/node.js.yml/badge.svg)](https://github.com/koajs/response-time/actions/workflows/node.js.yml)
 
-X-Response-Time middleware for [koa](https://github.com/koajs/koa). Compatible with [request-received](https://github.com/cabinjs/request-received).
+X-Response-Time middleware for [koa](https://github.com/koajs/koa).
+
+The timer starts when the middleware runs, so mount it as early as you can. Earlier versions reused a
+start time that the [request-received](https://github.com/cabinjs/request-received) middleware stores
+on the context under `Symbol.for('request-received.startAt')`; koa never sets that symbol, so it is no
+longer read.
 
 ## Installation
 
