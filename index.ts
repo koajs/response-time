@@ -31,9 +31,7 @@ function responseTime(options: Options = defaultProps): Middleware {
   const hrtime = options && options.hrtime;
   const header = (options && options.header) || 'X-Response-Time';
   return function responseTime(ctx, next) {
-    const start: [number, number] = ctx[Symbol.for('request-received.startAt')]
-      ? ctx[Symbol.for('request-received.startAt')]
-      : process.hrtime();
+    const start: [number, number] = process.hrtime();
     const response = next().then(() => {
       let delta: [number, number] | number = process.hrtime(start);
       // Format to high resolution time with nano time
