@@ -49,14 +49,14 @@ it('uses a custom header name', async () => {
     .expect(404);
 });
 
-it('ignores a request-received start time stored on the context', async (t) => {
+it('measures from its own clock, ignoring a request-received start time', async (t) => {
   const app = new Koa();
-  const injected: [number, number] = [0, 0];
-  const clock = t.mock.method(process, 'hrtime');
-  app.context[Symbol.for('request-received.startAt')] = injected;
+  app.context[Symbol.for('request-received.startAt')] = [0, 0] as [number, number];
+  // Elapsed derives from whatever start it passes, so a reused context start would read ~1000ms.
+  t.mock.method(process, 'hrtime', (start?: [number, number]) =>
+    start ? [1 - start[0], 12_987_654 - start[1]] : [1, 0],
+  );
   app.use(responseTime());
 
-  await request(app.callback()).get('/').expect(404);
-  const usedInjected = clock.mock.calls.some((call) => call.arguments[0] === injected);
-  assert.ok(!usedInjected, 'response time must not read the private request-received symbol');
+  await request(app.callback()).get('/').expect('x-response-time', '13ms').expect(404);
 });
