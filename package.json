@@ -28,12 +28,12 @@
     "test:package": "node --test test/package.mts"
   },
   "dependencies": {
-    "@types/koa": "^2.15.4"
+    "@types/koa": "^3.0.6"
   },
   "devDependencies": {
     "@types/node": "26.6.12",
     "@types/supertest": "^7.2.1",
-    "koa": "^2.6.2",
+    "koa": "^3.3.0",
     "koa-response-time-previous": "npm:koa-response-time@2.1.0",
     "oxfmt": "^0.83.0",
     "oxlint": "^1.98.0",
